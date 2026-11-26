@@ -1,0 +1,11 @@
+node_modules/
+found.txt
+filter/
+snapshot/
+work/
+testdata/.tmp/
+.env
+*.dat
+*.zst
+*.log
+.DS_Store

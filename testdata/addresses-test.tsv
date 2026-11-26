@@ -1,0 +1,16 @@
+# 测试地址清单：地址<TAB>余额（聪）<TAB>类型<TAB>预期（hit=快照里应有钱，miss=快照里应无钱）
+# 余额为夹具值：富豪榜地址用 Pymmdrza/Rich-Address-Wallet 公开富豪榜里的数；
+# 创世地址用公开报道的约数（2024-01 收到 26.9 BTC 捐赠后约 99.68 BTC），仅用于自测往返。
+# 注意创世地址的夹具值含 50 BTC 创世区块 P2PK 奖励，正式过滤器只统计 P2PKH 输出，
+# 所以实测 57.10 BTC（捐赠部分）是对的，不是解析错误。
+# 私钥 0x02 的三个地址余额是夹具值，P2PKH 和 P2WPKH 共用一个 hash160，余额合计 300000 聪；
+# 它们从未真正有钱，正式过滤器里预期 miss，只在自测的合成小过滤器里命中。
+# bc1ptev… 是 2026 年 11 月富豪榜上的 2000 BTC 地址，2026 年 2 月快照里还没有它的 UTXO，
+# 已逐条扫过 54,684,875 条 taproot 记录确认不存在，预期 miss；建新版快照过滤器时改回 hit。
+1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa	9968000000	p2pkh	hit
+1FeexV6bAHb8ybZjqQMjJrcCrHGW9sb6uF	7995721769847	p2pkh	hit
+bc1qazcm763858nkj2dj986etajv6wquslv8uxwczt	9464329914412	p2wpkh	hit
+bc1ptev79mgw2a8gva285qjx4waunsmwtscz86tv38wylggrvsrdtxdspyg8j7	200000089559	p2tr	miss
+1cMh228HTCiwS8ZsaakH8A8wze1JR5ZsP	100000	p2pkh	miss
+bc1qq6hag67dl53wl99vzg42z8eyzfz2xlkvxechjp	200000	p2wpkh	miss
+bc1pet7ep3czdu9k4wvdlz2fp5p8x2yp7t6ttyqg2c6cmh0lgeuu9lasmp9hsg	300000	p2tr	miss

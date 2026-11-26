@@ -1,0 +1,25 @@
+{
+  "name": "bitcoin-prospector-fast",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node selftest.js",
+    "bench": "node bench.js",
+    "start": "node prospector.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@noble/curves": "^2.4.0",
+    "bech32": "^2.0.0",
+    "nodemailer": "^6.10.1"
+  },
+  "devDependencies": {
+    "bitcoinjs-lib": "^7.0.5",
+    "ecpair": "^3.0.2",
+    "tiny-secp256k1": "^2.2.5"
+  }
+}
